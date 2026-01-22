@@ -46,7 +46,7 @@
             padding: 8px 0;
         }
         
-        .card { background: var(--color-surface); border-radius: 0; padding: 0; margin-bottom: 0; }
+        .card { background: var(--color-surface); border-radius: 0; padding: 0; margin-bottom: 0; border: none; }
         
         .method-header { text-align: center; margin-bottom: 20px; }
         
@@ -142,6 +142,21 @@
             color: #0f172a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px;
         }
 
+        /* --- নতুন হলুদ নোটিশ বক্সের স্টাইল --- */
+        .instructions-note {
+            margin-top: 16px;
+            padding: 12px;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 8px;
+            color: #fbbf24;
+            font-size: 13px;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
         .success-modal { 
             display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; 
             background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(4px); align-items: center; justify-content: center; z-index: 1000;
@@ -206,6 +221,12 @@
                         <li class="instructions-item"><div class="instructions-item-number">8</div><div class="instructions-item-text">লেনদেনের তথ্যগুলো সঠিকভাবে যাচাই করে নিন</div></li>
                         <li class="instructions-item"><div class="instructions-item-number">9</div><div class="instructions-item-text"><strong>ডিপোজিট রিকোয়েস্ট সাবমিট করুন</strong> বাটনে ক্লিক করুন</div></li>
                     </ul>
+
+                    <div class="instructions-note">
+                        <span style="font-size: 16px;">⚠️</span>
+                        <div>আমাদের ফিন্যান্স এজেন্ট যাচাইয়ের পর ২-৫ মিনিটের মধ্যে আপনার ডিপোজিট প্রসেস করা হবে।</div>
+                    </div>
+
                 </div>
             </form>
         </div>
