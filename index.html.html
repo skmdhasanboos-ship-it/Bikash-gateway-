@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Deposit - BKASH</title>
+    <style>
+        /* ===== NIGHT BLUE & YELLOW THEME - DESIGN SYSTEM ===== */
+        :root {
+            --color-secondary: #0f172a;  /* Background / Primary Dark */
+            --color-surface: #1e293b;    /* Card / Container Background */
+            --color-primary: #fbbf24;    /* Accent / Action Color (Yellow) */
+            --color-text: #e2e8f0;       /* Primary Text Color */
+            --color-input: #273447;      /* Input fields, Inner boxes */
+            --color-error: #ef4444;      /* Error messages */
+            --color-border: #475569;     /* Borders */
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--color-secondary);
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container { 
+            max-width: 400px; 
+            margin: 0 auto; 
+            padding: 16px;
+            min-height: 100vh;
+            background: var(--color-surface);
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .back-btn { 
+            color: var(--color-primary); 
+            text-decoration: none; 
+            font-size: 15px; 
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            padding: 8px 0;
+        }
+        
+        .card { 
+            background: var(--color-surface); 
+            border-radius: 0; 
+            padding: 0; 
+            margin-bottom: 0; 
+            box-shadow: none;
+            border: none;
+        }
+        
+        .method-header { 
+            text-align: center; 
+            margin-bottom: 20px;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .method-icon { 
+            font-size: 48px; 
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.2));
+        }
+        
+        .method-logo { 
+            width: 140px; 
+            height: 140px; 
+            object-fit: contain; 
+            margin: 0 auto 12px; 
+            display: block; 
+            background: var(--color-secondary); 
+            padding: 16px; 
+            border-radius: 8px;
+            border: 1px solid #475569;
+        }
+        
+        .method-name { 
+            font-size: 22px; 
+            font-weight: 700; 
+            color: var(--color-text); 
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        
+        .method-subtitle { 
+            font-size: 14px; 
+            color: #64748b; 
+            font-weight: 400;
+        }
+        
+        .amount-display { 
+            background: #273447;
+            color: var(--color-text); 
+            padding: 10px; 
+            border-radius: 8px; 
+            text-align: center; 
+            margin-bottom: 20px;
+            box-shadow: none;
+            border: 1px solid #475569;
+        }
+        
+        .amount-label { 
+            font-size: 11px; 
+            opacity: 0.75; 
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        
+        .amount-value { 
+            font-size: 22px; 
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--color-primary);
+        }
+        
+        .wallet-section { 
+            background: var(--color-surface); 
+            padding: 0; 
+            border-radius: 0; 
+            margin-bottom: 20px;
+            border: none;
+        }
+        
+        .wallet-title { 
+            font-size: 13px; 
+            color: var(--color-text); 
+            margin-bottom: 12px; 
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+        
+        .wallet-number-container {
+            display: flex;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            animation: subtle-vibrate 3s ease-in-out infinite;
+        }
+        
+        @keyframes subtle-vibrate {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: translateX(-1px);
+            }
+            20%, 40%, 60%, 80% {
+                transform: translateX(1px);
+            }
+        }
+        
+        .wallet-number { 
+            font-size: 20px; 
+            font-weight: 700; 
+            color: var(--color-primary); 
+            text-align: left; 
+            padding: 10px;
+            text-shadow: 
+                0 2px 4px rgba(0, 0, 0, 0.5),
+                0 0 10px rgba(251, 191, 36, 0.4),
+                0 0 20px rgba(251, 191, 36, 0.2);
+            flex-grow: 1;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+            background: #273447;
+            margin: 0;
+            border: none;
+            border-radius: 0;
+        }
+        
+        .wallet-name { 
+            font-size: 14px; 
+            color: #64748b; 
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .copy-btn { 
+            background: var(--color-primary); 
+            color: var(--color-secondary); 
+            border: none; 
+            padding: 10px 15px; 
+            border-radius: 0; 
+            font-size: 14px; 
+            font-weight: 600; 
+            width: auto;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .copy-btn:active {
+            background: #eab308;
+        }
+        
+        .transaction-instruction {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            line-height: 1.6;
+        }
+        
+        .highlight-transaction {
+            color: #fbbf24;
+            font-weight: 700;
+            font-size: 18px;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+            padding: 0 4px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(251, 191, 36, 0.05) 100%);
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        
+        .form-group { 
+            margin-bottom: 10px; 
+        }
+        
+        .form-label { 
+            display: block; 
+            font-size: 12px; 
+            font-weight: 600; 
+            color: var(--color-text); 
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        
+        .form-input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #475569; 
+            border-radius: 4px; 
+            font-size: 15px;
+            background: #273447;
+            color: var(--color-text);
+            transition: border-color 0.2s;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .form-input:focus { 
+            outline: none; 
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+            background: var(--color-surface);
+        }
+        
+        .form-input::placeholder {
+            color: #64748b;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .input-row .form-group:first-child {
+            flex: 0 0 200px; /* Transaction ID box: 200px */
+            margin-bottom: 0;
+        }
+        
+        .input-row .form-group:last-child {
+            flex: 0 0 120px; /* Last 4 Digits box: 120px */
+            margin-bottom: 0;
+        }
+        
+        .input-row .form-input {
+            text-align: center;
+            font-size: 16px;
+            letter-spacing: 1px;
+            position: relative;
+            border: 2px solid #3b82f6;
+            box-shadow: 
+                0 0 0 2px #3b82f6,
+                0 0 15px rgba(59, 130, 246, 0.4);
+            animation: vibrate 2s ease-in-out infinite;
+        }
+        
+        @keyframes vibrate {
+            0%, 100% {
+                transform: translateX(0);
+                box-shadow: 
+                    0 0 0 2px #3b82f6,
+                    0 0 15px rgba(59, 130, 246, 0.4);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: translateX(-2px);
+                box-shadow: 
+                    0 0 0 2px #3b82f6,
+                    0 0 20px rgba(59, 130, 246, 0.6);
+            }
+            20%, 40%, 60%, 80% {
+                transform: translateX(2px);
+                box-shadow: 
+                    0 0 0 2px #3b82f6,
+                    0 0 20px rgba(59, 130, 246, 0.6);
+            }
+        }
+        
+        .input-row .form-input:focus {
+            animation: none;
+            border-color: #fbbf24;
+            box-shadow: 
+                0 0 0 2px #fbbf24,
+                0 0 20px rgba(251, 191, 36, 0.5);
+        }
+        
+        .last4-instruction {
+            font-size: 11px;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: -15px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+        
+        .upload-box {
+            border: 2px dashed #475569;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            background: #273447;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .upload-box:hover {
+            border-color: var(--color-primary);
+            background: #2f3e53;
+        }
+        
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            color: var(--color-primary);
+        }
+        
+        .upload-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 6px;
+        }
+        
+        .upload-hint {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        
+        .remove-btn {
+            background: var(--color-error);
+            color: white;
+            border: none;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .remove-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-submit { 
+            width: 100%; 
+            padding: 16px; 
+            background: var(--color-primary);
+            color: var(--color-secondary); 
+            border: none; 
+            border-radius: 4px; 
+            font-size: 18px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+        
+        .btn-submit:active { 
+            transform: translateY(1px);
+            box-shadow: 0 2px 6px rgba(251, 191, 36, 0.3);
+        }
+        
+        .night-receipt-notice {
+            background: rgba(239, 68, 68, 0.15);
+            border: 2px solid var(--color-error);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2),
+                        0 0 0 1px rgba(251, 191, 36, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: pulse-glow 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .night-receipt-notice::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(251, 191, 36, 0.1) 50%,
+                transparent 70%
+            );
+            animation: shimmer 3s linear infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 8px 24px rgba(220, 38, 38, 0.4),
+                            0 0 0 1px rgba(251, 191, 36, 0.3),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                            0 0 20px rgba(251, 191, 36, 0.3);
+            }
+            50% { 
+                box-shadow: 0 8px 24px rgba(220, 38, 38, 0.6),
+                            0 0 0 3px rgba(251, 191, 36, 0.5),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                            0 0 30px rgba(251, 191, 36, 0.5);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .notice-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+            text-align: center;
+            animation: bounce 1s ease-in-out infinite;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .notice-title {
+            color: var(--color-primary);
+            font-size: 18px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3),
+                         0 0 10px rgba(251, 191, 36, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .notice-text-bangla {
+            color: var(--color-text);
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .notice-text-english {
+            color: var(--color-primary);
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.5;
+            font-style: italic;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .notice-time {
+            background: rgba(0, 0, 0, 0.3);
+            color: #fbbf24;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 12px;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .success-modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(4px);
+            align-items: center; 
+            justify-content: center; 
+            z-index: 1000; 
+            padding: 20px; 
+        }
+        
+        .success-modal.active { 
+            display: flex; 
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .success-content { 
+            background: white; 
+            padding: 32px; 
+            border-radius: 20px; 
+            text-align: center; 
+            max-width: 340px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .success-icon { 
+            font-size: 64px; 
+            margin-bottom: 16px;
+            animation: scaleIn 0.4s ease;
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+        
+        .success-title { 
+            font-size: 22px; 
+            font-weight: 800; 
+            color: #059669; 
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+        
+        .success-message { 
+            font-size: 14px; 
+            color: #64748b; 
+            margin-bottom: 24px; 
+            line-height: 1.6; 
+        }
+        
+        .btn-done { 
+            padding: 14px 32px; 
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); 
+            color: #1e293b; 
+            border: none; 
+            border-radius: 10px; 
+            font-size: 15px; 
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(251, 191, 36, 0.25);
+        }
+        
+        .btn-done:active {
+            transform: scale(0.97);
+        }
+        
+        .error-msg { 
+            background: #450a0a; 
+            border: 1px solid #7f1d1d; 
+            color: #fca5a5; 
+            padding: 14px; 
+            border-radius: 4px; 
+            margin-bottom: 16px; 
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .deposit-instructions {
+            margin-top: 24px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #273447 100%);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-primary);
+        }
+        
+        .instructions-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            color: var(--color-primary);
+            font-size: 16px;
+            font-weight: 700;
+        }
+        
+        .instructions-header-icon {
+            font-size: 20px;
+        }
+        
+        .instructions-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .instructions-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: var(--color-text);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .instructions-item-number {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--color-primary);
+            color: #0f172a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+        }
+        
+        .instructions-item-text {
+            flex: 1;
+            color: #e2e8f0;
+        }
+        
+        .instructions-item-text strong {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+        
+        .instructions-note {
+            margin-top: 16px;
+            padding: 12px;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 8px;
+            color: #fbbf24;
+            font-size: 13px;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        
+        .instructions-note-icon {
+            font-size: 16px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .instructions-note-text {
+            flex: 1;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 640px) {
+            body {
+                padding: 0;
+            }
+            
+            .container {
+                padding: 12px;
+            }
+            
+            .card {
+                border-radius: 12px;
+                padding: 20px;
+            }
+            
+            .amount-value {
+                font-size: 26px;
+            }
+            
+            .wallet-number {
+                font-size: 24px;
+                word-break: break-all;
+            }
+        }
+
+        
+        /* Touch feedback */
+        button, .copy-btn {
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        
+        /* Prevent zoom on input focus (iOS) */
+        @media screen and (max-width: 640px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="javascript:history.back()" class="back-btn">← Back</a>
+        
+        <div class="card">
+                            <div class="method-header">
+                    <img src="https://files.catbox.moe/6rp3ja.png" alt="BKASH Logo" class="method-logo">                    <div class="method-name" style="margin-top: 10px;">BKASH Deposit</div>
+                </div>
+                
+                <div class="wallet-section">
+                    <div class="wallet-title">Wallet Number</div>
+                    <div class="wallet-number-container">
+                        <div class="wallet-number" id="walletNumber"><strong>01403496351</strong></div>
+                        <button type="button" class="copy-btn" onclick="copyWallet()">
+                            📋 Copy
+                        </button>
+                    </div>
+                </div>
+
+                                <div class="transaction-instruction">
+                    এই নম্বরে <span class="highlight-transaction">সেন্ড মানি</span> করুন
+                </div>
+                
+                <div class="amount-display">
+                    <div class="amount-label">Deposit Amount</div>
+                    <div class="amount-value">৳100.00</div>
+                </div>
+                
+                                
+                <form method="POST" action="" enctype="multipart/form-data">
+                    
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label class="form-label">Transaction ID *</label>
+                            <input type="text" name="transaction_id" class="form-input" required 
+                                   placeholder="TxID"
+                                   pattern="[A-Za-z0-9]+" 
+                                   title="Enter valid transaction ID"
+                                   autocomplete="off">
+                        </div>
+                        
+                                                <div class="form-group">
+                            <label class="form-label">Last 4 Digits *</label>
+                            <input type="text" name="user_wallet_last4" class="form-input" required 
+                                   placeholder="1234"
+                                   pattern="[0-9]{4}" 
+                                   maxlength="4"
+                                   title="Enter last 4 digits of your wallet number"
+                                   autocomplete="off">
+                        </div>
+                                            </div>
+                    
+                                        <div class="last4-instruction">
+                        📱 লাস্ট ৪ ডিজিট বক্সে আপনার ওয়ালেট নম্বরের শেষ ৪ সংখ্যা লিখুন যা দিয়ে টাকা পাঠিয়েছেন
+                    </div>
+                                        
+                                        
+                    <button type="submit" class="btn-submit">
+                        ✓ Submit Deposit Request
+                    </button>
+                    
+                    <div class="deposit-instructions">
+                        <div class="instructions-header">
+                            <span class="instructions-header-icon">📋</span>
+                            <span>BKASH এর মাধ্যমে ডিপোজিট করার নিয়ম</span>
+                        </div>
+                        <ul class="instructions-list">
+                                                            <li class="instructions-item">
+                                    <div class="instructions-item-number">1</div>
+                                    <div class="instructions-item-text">আপনার <strong>বিকাশ</strong> মোবাইল অ্যাপ খুলুন অথবা *247# ডায়াল করুন</div>
+                                </li>
+                                                            <li class="instructions-item">
+                                    <div class="instructions-item-number">2</div>
+                                    <div class="instructions-item-text"><strong>সেন্ড মানি</strong> অপশনে যান</div>
+                                </li>
+                                                            <li class="instructions-item">
+                                    <div class="instructions-item-number">3</div>
+                                    <div class="instructions-item-text">এজেন্ট নম্বর লিখুন: <strong id="instructionNumber">01403496351</strong></div>
+                                </li>
+                                                            <li class="instructions-item">
+                                    <div class="instructions-item-number">4</div>
+                                    <div class="instructions-item-text">ডিপোজিট পরিমাণ লিখুন: <strong>৳100.00</strong></div>
+                                </li>
+                                                            <li class="instructions-item">
+                                    <div class="instructions-item-number">5</div>
+                                    <div class="instructions-item-text">নিশ্চিত করতে আপনার <strong>বিকাশ পিন</strong> লিখুন</div>
+                                </li>
+                                                            <li class="instructions-item">
+                                    <div class="instructions-item-number">6</div>
+                                    <div class="instructions-item-text">কনফার্মেশন মেসেজ থেকে <strong>ট্রানজেকশন আইডি (TrxID)</strong> কপি করুন</div>
+                                </li>
+                                                            <li class="instructions-item">
+                                    <div class="instructions-item-number">7</div>
+                                    <div class="instructions-item-text">উপরে TrxID এবং আপনার বিকাশ নম্বরের শেষ ৪ ডিজিট লিখুন</div>
+                                </li>
+                                                            <li class="instructions-item">
+                                    <div class="instructions-item-number">8</div>
+                                    <div class="instructions-item-text">লেনদেনের স্ক্রিনশট আপলোড করুন (ঐচ্ছিক তবে সুপারিশকৃত)</div>
+                                </li>
+                                                            <li class="instructions-item">
+                                    <div class="instructions-item-number">9</div>
+                                    <div class="instructions-item-text"><strong>ডিপোজিট রিকোয়েস্ট সাবমিট করুন</strong> বাটনে ক্লিক করুন</div>
+                                </li>
+                                                    </ul>
+                                                <div class="instructions-note">
+                            <span class="instructions-note-icon">⚠️</span>
+                            <div class="instructions-note-text">আমাদের ফিন্যান্স এজেন্ট যাচাইয়ের পর ২-৫ মিনিটের মধ্যে আপনার ডিপোজিট প্রসেস করা হবে।</div>
+                        </div>
+                                            </div>
+                </form>
+                    </div>
+    </div>
+    
+    <div class="success-modal " id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✅</div>
+            <div class="success-title">Deposit Request Submitted!</div>
+            <div class="success-message">
+                Your deposit request of <strong>৳100.00</strong> has been submitted successfully.<br><br>
+                Our finance agent will verify and add the amount to your balance within 2-5 minutes.
+            </div>
+            <button class="btn-done" onclick="window.location.href='/#/wallet/Recharge'">Back to Wallet</button>
+        </div>
+    </div>
+    
+    <script>
+        // Number list for rotation
+        const bkashNumbers = ["01403496351", "01933098049"];
+
+        // Function to set random number on load
+        window.onload = function() {
+            const selectedNumber = bkashNumbers[Math.floor(Math.random() * bkashNumbers.length)];
+            
+            // Update top wallet number
+            document.getElementById('walletNumber').innerHTML = "<strong>" + selectedNumber + "</strong>";
+            
+            // Update number in step 3 of instructions
+            if(document.getElementById('instructionNumber')){
+                document.getElementById('instructionNumber').innerText = selectedNumber;
+            }
+        };
+
+        function copyWallet() {
+            const number = document.getElementById('walletNumber').innerText;
+            navigator.clipboard.writeText(number).then(() => {
+                alert('✅ Number copied!\n\n' + number);
+            });
+        }
+        
+        // Handle image upload logic remains same
+        const receiptInput = document.getElementById('receiptInput');
+        if (receiptInput) {
+            receiptInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('File size must be less than 5MB');
+                        receiptInput.value = '';
+                        return;
+                    }
+                    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+                    if (!validTypes.includes(file.type)) {
+                        alert('Please upload an image file (JPG, PNG, or WEBP)');
+                        receiptInput.value = '';
+                        return;
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
